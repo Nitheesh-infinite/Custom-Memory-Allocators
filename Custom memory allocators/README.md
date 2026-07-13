@@ -389,5 +389,3 @@ trace_smart:     fixed_aligned 100.0%, smart 100.0%
 From `./mdriver -B -W -P -F -S -l -t rec_traces`, some rows are marked
 `(failed)` because the allocator does not support that request size. This is
 expected for specialized allocators, and those rows receive an index of `0.000`.
-
-
