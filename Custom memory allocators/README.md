@@ -46,31 +46,6 @@ make clean mdriver PARAMS="-DBLOCK_SIZE=4096"
 ./mdriver -B -f rec_traces/trace_c1_v0
 ```
 
-## Correctness Status
-
-I checked the project with WSL using:
-
-```sh
-make clean mdriver
-./mdriver -B -W -P -F -S -l
-./mdriver -B -W -P -F -S -l -t rec_traces
-```
-
-The WSL build completes cleanly with `g++ -O2 -Wall -Wextra -std=c++17`.
-
-On the default `traces/` workloads, all allocators pass the driver's validation
-checks. On `rec_traces/`, some allocators correctly fail because those traces
-contain requests larger than the allocator supports:
-
-- `fixed_aligned` only supports requests up to 64 bytes.
-- `smart` only supports requests up to 64 bytes.
-- `simple` supports requests up to `BLOCK_SIZE`, which defaults to 1024 bytes.
-
-The driver now treats correctness as mandatory: any failed allocation, bad
-alignment, out-of-heap pointer, overlapping live block, duplicate live id,
-invalid free, or payload corruption marks the run as `(failed)` and gives it an
-index of `0.000`.
-
 ## Performance Metrics
 
 The driver prints three main values.
